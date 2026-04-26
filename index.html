@@ -14,4 +14,28 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
+  <elevenlabs-convai agent-id="agent_7701kq4f1fyyet1sfa6hxcdssy66"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
+<script>
+window.addEventListener("load", () => {
+  const widget = document.querySelector("elevenlabs-convai");
+
+  if (widget && widget.shadowRoot) {
+    const hide = () => {
+      widget.shadowRoot.querySelectorAll("p").forEach(el => {
+        if (el.innerText.includes("Powered by")) {
+          el.style.display = "none";
+        }
+      });
+    };
+
+    hide();
+
+    new MutationObserver(hide).observe(widget.shadowRoot, {
+      childList: true,
+      subtree: true
+    });
+  }
+});
+</script>
 </html>
